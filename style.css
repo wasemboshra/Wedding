@@ -1,147 +1,110 @@
 :root {
     --gold: #d4af37;
     --dark: #121212;
-    --section-spacing: 140px;
+    --section-spacing: 100px; /* قللنا المسافة شوية للموبايل */
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+/* حل مشاكل الأبعاد للموبايل */
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    -webkit-tap-highlight-color: transparent; 
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden; /* يمنع الرعشة والتحرك يمين وشمال */
+    position: relative;
+}
 
 body {
     font-family: 'Montserrat', sans-serif;
     background-color: #ffffff;
     color: var(--dark);
-    line-height: 1.8;
-    overflow-x: hidden;
+    line-height: 1.6;
 }
 
-/* 🎬 Preloader */
-.intro {
-    position: fixed; inset: 0; background: var(--dark);
-    z-index: 10000; display: flex; flex-direction: column; justify-content: center; align-items: center;
-}
-.animate-text { font-family: 'Great Vibes', cursive; font-size: 3rem; color: var(--gold); }
-.loader-line { width: 100px; height: 1px; background: rgba(212,175,55,0.3); margin-top: 20px; position: relative; overflow: hidden; }
-.loader-line::after { content: ''; position: absolute; left: -100%; width: 100%; height: 100%; background: var(--gold); animation: loading 1.5s infinite; }
-@keyframes loading { 100% { left: 100%; } }
+/* 🎬 Preloader للموبايل */
+.intro { position: fixed; inset: 0; background: var(--dark); z-index: 10000; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.animate-text { font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: var(--gold); text-align: center; }
 
-/* 💒 Hero */
-.hero {
-    height: 100vh;
-    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
-                url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80') center/cover no-repeat fixed;
-    display: flex; align-items: center; justify-content: center; text-align: center;
+/* 💒 Hero Section - تعديل الارتفاع */
+.hero { 
+    height: 100vh; 
+    width: 100%;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80') center/cover no-repeat;
+    background-attachment: scroll; /* غيرنا دي لـ scroll عشان الـ fixed بيعمل مشاكل في موبايلات أندرويد */
+    display: flex; align-items: center; justify-content: center; text-align: center; 
 }
 
 .names {
     font-family: 'Great Vibes', cursive;
-    font-size: clamp(3.5rem, 15vw, 7.5rem);
-    margin: 30px 0;
+    font-size: clamp(3rem, 12vw, 6rem); /* تصغير الحجم للموبايل */
+    margin: 20px 10px;
     background: linear-gradient(to right, #ffffff 20%, var(--gold) 40%, var(--gold) 60%, #ffffff 80%);
     background-size: 200% auto;
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     animation: shine 4s linear infinite;
-    text-shadow: 0 10px 20px rgba(0,0,0,0.1);
 }
 @keyframes shine { to { background-position: 200% center; } }
 
-.hero-sub { color: #fff; letter-spacing: 5px; font-size: 0.9rem; }
-.date-hero { color: #fff; font-size: 1.4rem; letter-spacing: 4px; }
+/* 🖋️ Quotes */
+.quote-container { padding: 40px 20px; text-align: center; }
+.wedding-quote { font-size: 1.2rem; color: #444; line-height: 1.8; }
 
-/* 🖋️ Quote */
-.quote-container { max-width: 700px; margin: 0 auto; padding: 0 20px; }
-.wedding-quote { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-style: italic; color: #555; }
-.quote-icon { font-size: 3rem; color: var(--gold); display: block; margin: 15px 0; }
-
-/* 🃏 Sections */
-.section { padding: var(--section-spacing) 25px; text-align: center; }
-
-.luxury-card {
-    background: #fff; padding: 100px 40px; border-radius: 40px;
-    box-shadow: 0 40px 80px rgba(0,0,0,0.03); max-width: 650px; margin: 0 auto;
-    position: relative; border: 1px solid #f2f2f2;
+/* 🃏 Luxury Card - تعديل العرض */
+.section { padding: 80px 15px; } /* تقليل التبطين الجانبي */
+.luxury-card { 
+    background: #fff; padding: 60px 20px; border-radius: 30px; 
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05); width: 100%; max-width: 500px; 
+    margin: 0 auto; position: relative; 
 }
+.corner-border { position: absolute; width: 30px; height: 30px; border: 2px solid var(--gold); }
+.top-left { top: 15px; left: 15px; border-right: 0; border-bottom: 0; }
+.bottom-right { bottom: 15px; right: 15px; border-left: 0; border-top: 0; }
 
-.corner-border { position: absolute; width: 50px; height: 50px; border: 2px solid var(--gold); }
-.top-left { top: 25px; left: 25px; border-right: 0; border-bottom: 0; }
-.bottom-right { bottom: 25px; right: 25px; border-left: 0; border-top: 0; }
+.section-title { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); margin-bottom: 40px; }
 
-.section-title { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--gold); margin-bottom: 60px; }
+/* ⏳ Countdown للموبايل */
+.countdown-display { display: flex; justify-content: center; gap: 8px; direction: ltr; }
+.time-block { background: #fafafa; padding: 15px 5px; border-radius: 15px; min-width: 70px; border: 1px solid #eee; }
+.time-block .number { font-size: 1.5rem; font-weight: 600; display: block; }
+.time-block .label { font-size: 0.6rem; color: var(--gold); }
 
-/* ⏳ Countdown */
-.countdown-display { display: flex; justify-content: center; gap: 20px; margin-top: 30px; direction: ltr; }
-.time-block { background: #fcfcfc; padding: 25px 15px; border-radius: 20px; min-width: 90px; border: 1px solid #eee; }
-.time-block .number { font-size: 2.5rem; font-weight: 300; display: block; }
-.time-block .label { font-size: 0.7rem; color: var(--gold); }
+/* 🕒 Timeline - تعديل العرض */
+.timeline { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.timeline-item { background: #fff; padding: 25px; border-radius: 20px; width: 90%; border: 1px solid #f0f0f0; }
+.timeline-item .event { font-size: 1.2rem; }
 
-/* 🕒 Timeline */
-.timeline { display: flex; flex-direction: column; align-items: center; gap: 40px; position: relative; }
-.timeline-item { background: #fff; padding: 30px; border-radius: 25px; width: 100%; max-width: 400px; border: 1px solid #f0f0f0; box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
-.timeline-item .time { color: var(--gold); font-size: 1.3rem; font-weight: 600; margin-bottom: 10px; }
-.timeline-item .event { font-size: 1.4rem; font-weight: 600; }
-.timeline-item .place { color: #888; font-size: 0.95rem; margin-top: 5px; }
-
-/* 📸 Gallery */
-.gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
-.photo-item { height: 350px; border-radius: 30px; overflow: hidden; border: 8px solid #fff; box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+/* 📸 Gallery - صورة واحدة في الصف للموبايل */
+.gallery-grid { display: grid; grid-template-columns: 1fr; gap: 15px; width: 100%; }
+.photo-item { height: 250px; border-radius: 20px; overflow: hidden; border: 4px solid #fff; }
 .photo-item img { width: 100%; height: 100%; object-fit: cover; }
 
 /* 📍 Map */
-.map-container { border-radius: 35px; overflow: hidden; margin: 40px 0; border: 1px solid #eee; height: 300px; }
-.btn-royal {
-    background: var(--gold); color: #fff; padding: 22px 50px; border-radius: 100px;
-    text-decoration: none; display: inline-block; font-weight: 600; margin-top: 30px;
-    box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
-}
+.map-container { border-radius: 20px; overflow: hidden; margin: 20px 0; height: 250px; }
+.btn-royal { background: var(--gold); color: #fff; padding: 18px 30px; border-radius: 50px; text-decoration: none; display: inline-block; font-size: 0.9rem; }
 
-/* --- تعديل الفوتر ليكون بخلفية غامقة --- */
+/* 🖋️ Footer الغامق اللي طلبته */
 .final-footer { 
-    padding: 150px 20px; 
-    background-color: var(--dark); /* الخلفية الغامقة الملكية */
-    text-align: center;
-    border-top: 2px solid var(--gold); /* خط ذهبي رفيع بيفصل النهاية */
+    padding: 100px 20px; 
+    background-color: var(--dark); 
+    text-align: center; 
+    border-top: 2px solid var(--gold);
 }
-
 .footer-names { 
-    font-family: 'Great Vibes', cursive; 
-    font-size: clamp(3.5rem, 10vw, 5.5rem); 
-    margin-bottom: 25px;
-    
-    /* اللمعة الذهبية على الخلفية الغامقة */
+    font-family: 'Great Vibes', cursive; font-size: 3.5rem; 
     background: linear-gradient(to right, #ffffff 20%, var(--gold) 40%, var(--gold) 60%, #ffffff 80%);
-    background-size: 200% auto;
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    background-size: 200% auto; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     animation: shine 4s linear infinite;
+    margin-bottom: 15px;
 }
+.heart { color: var(--gold); font-size: 2rem; animation: pulse 1.5s infinite; }
 
-.final-footer p {
-    color: rgba(255, 255, 255, 0.6) !important; /* تخفيف لون النص الترحيبي عشان يريح العين */
-    letter-spacing: 3px;
-    margin-bottom: 10px;
-}
+/* 🎵 Music Control */
+.music-control { position: fixed; bottom: 20px; left: 20px; background: var(--gold); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 1000; color: #fff; }
 
-.heart { 
-    color: var(--gold); /* خليت القلب ذهبي برضه عشان يتماشى مع الفخامة الغامقة */
-    font-size: 2.5rem; 
-    animation: pulse 1.5s infinite; 
-    margin-top: 20px;
-}
-/* ✨ Reveal Animations */
-.reveal { opacity: 0; transform: translateY(70px); transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+.reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
 .reveal.active { opacity: 1; transform: translateY(0); }
-
-.music-control {
-    position: fixed; bottom: 35px; left: 35px; background: var(--gold);
-    width: 60px; height: 60px; border-radius: 50%; display: flex;
-    align-items: center; justify-content: center; z-index: 1000; color: #fff; cursor: pointer; font-size: 1.5rem;
-}
-
-@media (max-width: 600px) {
-    :root { --section-spacing: 100px; }
-    .names { font-size: 4.5rem; }
-    .photo-item { height: 250px; }
-    .timeline-item { max-width: 300px; }
-}
